@@ -1,0 +1,14 @@
+﻿spring:
+  application:
+    name: techtask
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  profiles:
+    active: h2
+
+server:
+  port: 8092

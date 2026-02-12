@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-hotels
+      author: codex
+      changes:
+        - createTable:
+            tableName: hotels
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: description
+                  type: VARCHAR(2000)
+              - column:
+                  name: brand
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: address_house_number
+                  type: VARCHAR(64)
+              - column:
+                  name: address_street
+                  type: VARCHAR(255)
+              - column:
+                  name: address_city
+                  type: VARCHAR(255)
+              - column:
+                  name: address_country
+                  type: VARCHAR(255)
+              - column:
+                  name: address_post_code
+                  type: VARCHAR(32)
+              - column:
+                  name: contacts_phone
+                  type: VARCHAR(64)
+              - column:
+                  name: contacts_email
+                  type: VARCHAR(255)
+              - column:
+                  name: arrival_check_in
+                  type: VARCHAR(16)
+              - column:
+                  name: arrival_check_out
+                  type: VARCHAR(16)
+  - changeSet:
+      id: 2-create-hotel-amenities
+      author: codex
+      changes:
+        - createTable:
+            tableName: hotel_amenities
+            columns:
+              - column:
+                  name: hotel_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amenity
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: hotel_amenities
+            baseColumnNames: hotel_id
+            referencedTableName: hotels
+            referencedColumnNames: id
+            constraintName: fk_hotel_amenities_hotel
+        - addUniqueConstraint:
+            tableName: hotel_amenities
+            columnNames: hotel_id, amenity
+            constraintName: uq_hotel_amenities
